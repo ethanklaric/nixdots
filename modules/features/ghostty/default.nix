@@ -4,7 +4,9 @@
   ...
 }: {
   flake.nixosModules.ghostty = moduleWithSystem ({self', ...}: {
-    environment.systemPackages = [self'.packages.ghostty];
+    environment.systemPackages = [
+      self'.packages.ghostty
+    ];
   });
 
   perSystem = {pkgs, ...}: {
@@ -12,8 +14,15 @@
       inherit pkgs;
 
       settings = {
+        command = "zsh";
+        shell-integration = "zsh";
+
+        font-family = "";
         font-size = 12;
+
         theme = "Mellow";
+        background = "#131314";
+
         window-decoration = false;
         background-opacity = 0.9;
         background-blur = 20;
