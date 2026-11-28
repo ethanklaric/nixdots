@@ -8,6 +8,7 @@
       core
       gnome
       ghostty
+      zen-browser
     ];
   in {
     imports = modules;
