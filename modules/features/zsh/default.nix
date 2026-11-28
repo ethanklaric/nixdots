@@ -18,8 +18,8 @@
       enable = true;
       enableCompletion = true;
       enableBashCompletion = true;
-      enableAutosuggestions = true;
-      enableSyntaxHighlighting = true;
+      autosuggestions.enable = true;
+      syntaxHighlighting.enable = true;
     };
     users.defaultUserShell = pkgs.zsh;
 
@@ -29,7 +29,12 @@
     ];
   });
 
-  perSystem = {pkgs, ...}: {
+  perSystem = {
+    pkgs,
+    self',
+    lib,
+    ...
+  }: {
     packages.zsh = inputs.wrappers.wrappers.zsh.wrap {
       inherit pkgs;
 
@@ -41,7 +46,19 @@
         v = "nvim";
 
         cat = "bat";
+        lg = "lazygit";
       };
+
+      zshrc.content = ''
+        export EDITOR=nvim
+
+        eval "$(${lib.getExe self'.packages.ohMyPosh} init zsh)"
+      '';
+    };
+
+    packages.ohMyPosh = inputs.wrappers.wrappers.oh-my-posh.wrap {
+      inherit pkgs;
+      configFile = ./config.toml;
     };
   };
 }
