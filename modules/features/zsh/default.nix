@@ -26,6 +26,10 @@
     environment.systemPackages = with pkgs; [
       eza
       bat
+      zoxide
+      ripgrep
+      fd
+      fzf
     ];
   });
 
@@ -42,6 +46,7 @@
         l = "eza";
         ls = "eza";
         ll = "eza -l";
+        cd = "z";
 
         v = "nvim";
 
