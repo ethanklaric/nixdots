@@ -40,6 +40,7 @@
     binds = {
       cheatsheet.enable = true;
       hardtime-nvim.enable = true;
+      whichKey.enable = true;
     };
 
     dashboard.alpha = {
