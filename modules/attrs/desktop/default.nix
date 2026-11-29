@@ -3,11 +3,14 @@
   self,
   ...
 }: {
-  flake.nixosModules.laptop = moduleWithSystem ({...}: let
+  flake.nixosModules.desktop = moduleWithSystem ({
+    pkgs,
+    unfreePkgs,
+    ...
+  }: let
     modules = with self.nixosModules; [
       core
       greetd
-      upower
 
       gnome
       mango
@@ -19,5 +22,13 @@
     ];
   in {
     imports = modules;
+
+    environment.systemPackages =
+      (with pkgs; [])
+      ++ (
+        with unfreePkgs; [
+          discord-canary
+        ]
+      );
   });
 }

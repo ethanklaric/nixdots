@@ -8,8 +8,9 @@
       rzrConfiguration
       nvidia
       bluetooth
+      upower
 
-      laptop
+      desktop
       development
     ];
   };
