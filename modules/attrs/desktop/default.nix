@@ -12,7 +12,7 @@
       core
       greetd
 
-      gnome
+      #gnome
       mango
       noctalia-shell
       theming
@@ -27,7 +27,7 @@
       (with pkgs; [])
       ++ (
         with unfreePkgs; [
-          discord-canary
+          (discord-canary.override {withVencord = true;})
         ]
       );
   });

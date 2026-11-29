@@ -4,6 +4,11 @@
       unstablePkgs = import inputs.nixpkgs-unstable {
         inherit system;
       };
+
+      unfreePkgs = import inputs.nixpkgs {
+        inherit system;
+        config.allowUnfree = true;
+      };
     };
   };
 
@@ -14,6 +19,9 @@
           "nix-command"
           "flakes"
         ];
+
+        extra-substituters = ["https://noctalia.cachix.org"];
+        extra-trusted-public-keys = ["noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="];
       };
 
       gc = {
