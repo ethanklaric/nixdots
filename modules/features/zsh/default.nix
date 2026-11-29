@@ -57,8 +57,12 @@
 
         v = "nvim";
 
-        cat = "bat";
         lg = "lazygit";
+
+        cat = "bat";
+        man = "man -P bat";
+
+        nsh = "nix-shell -p";
       };
 
       zshrc.content = ''

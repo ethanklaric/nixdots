@@ -61,6 +61,9 @@
         enable = true;
         lsp.servers = ["nixd"];
       };
+
+      toml.enable = true;
+      yaml.enable = true;
     };
 
     formatter = {

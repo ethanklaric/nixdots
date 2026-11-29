@@ -1,10 +1,10 @@
 console_title_template = '{{ .Shell }} in {{ .Folder }}'
-version = 3
-final_space = true
+version                = 3
+final_space            = true
 
 # multiline
 [secondary_prompt]
-template = '❯❯ '
+template   = '❯❯ '
 foreground = 'magenta'
 background = 'transparent'
 
@@ -14,76 +14,82 @@ template = '❯ '
 background = 'transparent'
 foreground_templates = [
   '{{if eq .Code 0}}magenta{{end}}',
-  '{{if gt .Code 0}}red{{end}}'
+  '{{if gt .Code 0}}red{{end}}',
 ]
 
 # main prompt
 [[blocks]]
-  type = 'prompt'
-  alignment = 'left'
-  newline = true
+type      = 'prompt'
+alignment = 'left'
+newline   = true
 
-  # ssh
-  [[blocks.segments]]
-    type = 'text'
-    style = 'plain'
-    template = '{{ if .Env.SSH_CLIENT }}<green>{{.HostName}}</> <#7f849c>|</> {{ end }}'
+# ssh
+[[blocks.segments]]
+type     = 'text'
+style    = 'plain'
+template = '{{ if .Env.SSH_CLIENT }}<green>{{.HostName}}</> <#7f849c>|</> {{ end }}'
 
-  # path
-  [[blocks.segments]]
-    template = '{{ .Path }}'
-    foreground = 'blue'
-    background = 'transparent'
-    type = 'path'
-    style = 'plain'
-  
-    [blocks.segments.properties]
-      cache_duration = 'none'
-      style = 'full'
+# path
+[[blocks.segments]]
+template   = '{{ .Path }}'
+foreground = 'blue'
+background = 'transparent'
+type       = 'path'
+style      = 'plain'
 
-  # git info
-  [[blocks.segments]]
-    template = ' {{ .HEAD }}{{ if or (.Working.Changed) (.Staging.Changed) }}<yellow> *</>{{ end }} <cyan>{{ if gt .Behind 0 }}󰁅{{ end }}{{ if gt .Ahead 0 }}{{ end }}</>'
-    foreground = 'green'
-    background = 'transparent'
-    type = 'git'
-    style = 'plain'
+[blocks.segments.properties]
+cache_duration = 'none'
+style          = 'full'
 
-    # show if branches are ahead / behind
-    [blocks.segments.properties]
-      branch_icon = ''
-      cache_duration = 'none'
-      commit_icon = '@'
-      fetch_status = true
+# nix shell
+[[blocks.segments]]
+type     = 'text'
+style    = 'plain'
+template = ' {{ if .Env.IN_NIX_SHELL }}<blue> nsh</> <#7f849c>|</> {{ end }}'
+
+# git info
+[[blocks.segments]]
+template   = ' {{ .HEAD }}{{ if or (.Working.Changed) (.Staging.Changed) }}<yellow> *</>{{ end }} <cyan>{{ if gt .Behind 0 }}󰁅{{ end }}{{ if gt .Ahead 0 }}{{ end }}</>'
+foreground = 'green'
+background = 'transparent'
+type       = 'git'
+style      = 'plain'
+
+# show if branches are ahead / behind
+[blocks.segments.properties]
+branch_icon    = ''
+cache_duration = 'none'
+commit_icon    = '@'
+fetch_status   = true
 
 # execution time
 [[blocks]]
-  type = 'rprompt'
-  overflow = 'hidden'
+type     = 'rprompt'
+overflow = 'hidden'
 
-  [[blocks.segments]]
-    template = '{{ .FormattedMs }}'
-    foreground = 'yellow'
-    background = 'transparent'
-    type = 'executiontime'
-    style = 'plain'
+[[blocks.segments]]
+template   = '{{ .FormattedMs }}'
+foreground = 'yellow'
+background = 'transparent'
+type       = 'executiontime'
+style      = 'plain'
 
-    [blocks.segments.properties]
-      cache_duration = 'none'
-      threshold = 5000
+[blocks.segments.properties]
+cache_duration = 'none'
+threshold      = 5000
 
 # new line
 [[blocks]]
-  type = 'prompt'
-  alignment = 'left'
-  newline = true
+type      = 'prompt'
+alignment = 'left'
+newline   = true
 
-  [[blocks.segments]]
-    template = '❯'
-    background = 'transparent'
-    type = 'text'
-    style = 'plain'
-    foreground_templates = [
-      '{{if gt .Code 0}}red{{end}}',
-      '{{if eq .Code 0}}magenta{{end}}'
-    ]
+[[blocks.segments]]
+template = '❯'
+background = 'transparent'
+type = 'text'
+style = 'plain'
+foreground_templates = [
+  '{{if gt .Code 0}}red{{end}}',
+  '{{if eq .Code 0}}magenta{{end}}',
+]
