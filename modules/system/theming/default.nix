@@ -1,11 +1,18 @@
 {moduleWithSystem, ...}: {
-  flake.nixosModules.theming = moduleWithSystem ({pkgs, ...}: {
-    environment.systemPackages = with pkgs; [
-      adw-gtk3
-      nwg-look
-      papirus-icon-theme
-      whitesur-cursors
-    ];
+  flake.nixosModules.theming = moduleWithSystem ({
+    pkgs,
+    unfreePkgs,
+    ...
+  }: {
+    environment.systemPackages =
+      (with pkgs; [
+        adw-gtk3
+        nwg-look
+        papirus-icon-theme
+      ])
+      ++ (with unfreePkgs; [
+        apple-cursor
+      ]);
 
     fonts = {
       packages = with pkgs; [
@@ -26,7 +33,7 @@
     };
 
     environment.variables = {
-      XCURSOR_THEME = "WhiteSur Cursors";
+      XCURSOR_THEME = "macOS";
       XCURSOR_SIZE = "24";
     };
 
