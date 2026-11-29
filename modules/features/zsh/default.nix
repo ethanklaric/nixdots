@@ -1,13 +1,20 @@
 {
   inputs,
   moduleWithSystem,
+  self,
   ...
 }: {
   flake.nixosModules.zsh = moduleWithSystem ({
     pkgs,
     self',
     ...
-  }: {
+  }: let
+    modules = with self.nixosModules; [
+      yazi
+    ];
+  in {
+    imports = modules;
+
     nixpkgs.overlays = [
       (final: prev: {
         zsh = self'.packages.zsh;
@@ -58,6 +65,11 @@
         export EDITOR=nvim
 
         eval "$(${lib.getExe self'.packages.ohMyPosh} init zsh)"
+        eval "$(${lib.getExe pkgs.zoxide} init zsh)"
+
+        if command -v ${lib.getExe pkgs.nix-your-shell} > /dev/null; then
+          ${lib.getExe pkgs.nix-your-shell} -- zsh | source /dev/stdin
+        fi
       '';
     };
 
