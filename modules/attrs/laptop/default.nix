@@ -11,6 +11,8 @@
 
       gnome
       mango
+      noctalia-shell
+      theming
 
       ghostty
       zen-browser
