@@ -24,7 +24,7 @@
         background = "#131314";
 
         window-decoration = false;
-        background-opacity = 0.9;
+        background-opacity = 0.95;
         background-blur = 20;
       };
     };

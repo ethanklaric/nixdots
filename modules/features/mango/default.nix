@@ -17,6 +17,8 @@
       package = self'.packages.mango;
     };
 
+    security.polkit.enable = true;
+
     environment.systemPackages = [
       pkgs.fuzzel
     ];
