@@ -18,25 +18,16 @@
     };
 
     environment.systemPackages = [
-      inputs.awww.packages.${pkgs.system}.default
       pkgs.fuzzel
     ];
   });
 
-  perSystem = {
-    pkgs,
-    unstablePkgs,
-    ...
-  }: let
-    awww = inputs.awww.packages.${pkgs.system}.default;
+  perSystem = {unstablePkgs, ...}: let
   in {
-    packages.awww = awww;
-
     packages.mango = inputs.wrappers.wrappers.mangowc.wrap {
       pkgs = unstablePkgs;
 
       autostart_sh = ''
-        ${awww}/bin/awww-daemon &
       '';
 
       sourcedFiles = [
