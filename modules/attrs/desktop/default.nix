@@ -5,6 +5,7 @@
 }: {
   flake.nixosModules.desktop = moduleWithSystem ({
     pkgs,
+    unstablePkgs,
     unfreePkgs,
     ...
   }: let
@@ -19,12 +20,19 @@
 
       ghostty
       zen-browser
+
+      gaming
     ];
   in {
     imports = modules;
 
-    environment.systemPackages =
-      (with pkgs; [])
+    environment.systemPackages = with pkgs;
+      []
+      ++ (
+        with unstablePkgs; [
+          cliamp
+        ]
+      )
       ++ (
         with unfreePkgs; [
           (discord-canary.override {withVencord = true;})
