@@ -7,6 +7,7 @@
     modules = with self.nixosModules; [
       rzrConfiguration
       nvidia
+      bluetooth
 
       laptop
       development
