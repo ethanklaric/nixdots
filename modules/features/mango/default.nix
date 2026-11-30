@@ -35,6 +35,7 @@
       sourcedFiles = [
         ./config/binds.conf
         ./config/appearance.conf
+        ./config/monitors.conf
       ];
 
       hotReload.enable = true;
