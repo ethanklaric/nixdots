@@ -1,0 +1,7 @@
+keys:
+  - &laptop age1zaxhckmhzadxjvgdnegu3uneqzkdwke63dkqdce0rnahldt8muhqzdqcuz
+creation_rules:
+  - path_regex: modules/features/sops/secrets.yaml$
+    key_groups:
+      - age:
+          - *laptop

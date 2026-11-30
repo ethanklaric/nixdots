@@ -74,6 +74,15 @@
         if command -v ${lib.getExe pkgs.nix-your-shell} > /dev/null; then
           ${lib.getExe pkgs.nix-your-shell} -- zsh | source /dev/stdin
         fi
+
+        # sops decryption using the SSH host key
+        sops() {
+          local age_key
+          age_key=$(sudo ${lib.getExe pkgs.ssh-to-age} -private-key -i /etc/ssh/ssh_host_ed25519_key) || return 1
+
+          sudo env SOPS_AGE_KEY="$age_key" \
+          ${lib.getExe pkgs.sops} "$@"
+        }
       '';
     };
 

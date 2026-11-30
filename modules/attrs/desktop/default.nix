@@ -12,6 +12,7 @@
     modules = with self.nixosModules; [
       core
       greetd
+      sops
 
       #gnome
       mango

@@ -8,6 +8,12 @@
       enable = true;
       package = self'.packages.git;
     };
+
+    programs.ssh.extraConfig = ''
+      Host github.com
+        IdentityFile /run/secrets/git/private-key
+        IdentitiesOnly yes
+    '';
   });
 
   perSystem = {pkgs, ...}: {
