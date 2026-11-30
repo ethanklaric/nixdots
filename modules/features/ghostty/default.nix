@@ -17,7 +17,7 @@
         command = "zsh";
         shell-integration = "zsh";
 
-        font-family = "";
+        font-family = "JetBrains Mono";
         font-size = 12;
 
         theme = "Mellow";

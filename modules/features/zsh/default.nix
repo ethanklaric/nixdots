@@ -75,6 +75,10 @@
           ${lib.getExe pkgs.nix-your-shell} -- zsh | source /dev/stdin
         fi
 
+        if [[ -n $GHOSTTY_RESOURCES_DIR ]]; then
+          source "$GHOSTTY_RESOURCES_DIR/shell-integration/zsh/ghostty-integration"
+        fi
+
         # sops decryption using the SSH host key
         sops() {
           local age_key
