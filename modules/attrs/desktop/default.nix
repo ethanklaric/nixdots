@@ -22,7 +22,7 @@
       ghostty
       zen-browser
 
-      gaming
+      localsend
     ];
   in {
     imports = modules;

@@ -11,6 +11,7 @@
 
       desktop
       development
+      gaming
     ];
   };
 }
