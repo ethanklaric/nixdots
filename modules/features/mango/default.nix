@@ -36,6 +36,7 @@
         ./config/binds.conf
         ./config/appearance.conf
         ./config/monitors.conf
+        ./config/rules.conf
       ];
 
       hotReload.enable = true;

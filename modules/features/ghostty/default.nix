@@ -20,12 +20,9 @@
         font-family = "JetBrains Mono";
         font-size = 12;
 
-        theme = "Mellow";
-        background = "#131314";
+        theme = "dark:Mellow,light:Monokai Pro Light";
 
         window-decoration = false;
-        background-opacity = 0.95;
-        background-blur = 20;
       };
     };
   };
