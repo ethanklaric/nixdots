@@ -11,7 +11,7 @@
   }: let
     modules = with self.nixosModules; [
       core
-      greetd
+      gdm
       audio
       sops
 
