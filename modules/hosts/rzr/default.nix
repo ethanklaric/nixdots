@@ -9,6 +9,7 @@
       nvidia
       bluetooth
       upower
+      keyd
 
       desktop
       development
