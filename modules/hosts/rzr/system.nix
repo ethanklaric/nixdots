@@ -10,16 +10,26 @@
       "modesetting" # example for Intel iGPU; use "amdgpu" here instead if your iGPU is AMD
     ];
 
-    hardware.nvidia.prime = {
-      # allow running apps through gpu with "nvidia-offload"
-      offload = {
-        enable = true;
-        enableOffloadCmd = true;
+    hardware.nvidia = {
+      prime = {
+        # allow running apps through gpu with "nvidia-offload"
+        offload = {
+          enable = true;
+          enableOffloadCmd = true;
+        };
+
+        intelBusId = "PCI:0@0:2:0";
+        nvidiaBusId = "PCI:1@0:0:0";
       };
 
-      intelBusId = "PCI:0@0:2:0";
-      nvidiaBusId = "PCI:1@0:0:0";
+      powerManagement = {
+        enable = true;
+        finegrained = true;
+      };
     };
+
+    powerManagement.cpuFreqGovernor = "schedutil";
+    services.thermald.enable = true;
 
     services.power-profiles-daemon.enable = lib.mkForce false;
     services.tlp = {
