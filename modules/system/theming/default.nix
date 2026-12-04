@@ -26,7 +26,7 @@
       fontconfig = {
         enable = true;
         defaultFonts = {
-          serif = ["Inter"];
+          serif = ["Inter Regular"];
           monospace = ["Jetbrains Mono"];
         };
       };
