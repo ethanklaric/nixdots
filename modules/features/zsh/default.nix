@@ -69,6 +69,7 @@
         export EDITOR=nvim
 
         eval "$(${lib.getExe self'.packages.ohMyPosh} init zsh)"
+        eval "$(${lib.getExe pkgs.devenv} hook zsh)"
         eval "$(${lib.getExe pkgs.zoxide} init zsh)"
 
         if command -v ${lib.getExe pkgs.nix-your-shell} > /dev/null; then

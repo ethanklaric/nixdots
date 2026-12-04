@@ -5,14 +5,16 @@
 }: {
   flake.nixosModules.development = moduleWithSystem ({pkgs, ...}: let
     modules = with self.nixosModules; [
+      zsh
       git
       neovim
-      zsh
+      tmux
     ];
   in {
     imports = modules;
 
     environment.systemPackages = with pkgs; [
+      devenv
       lazygit
     ];
   });
