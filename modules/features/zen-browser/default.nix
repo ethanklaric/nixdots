@@ -3,9 +3,23 @@
   moduleWithSystem,
   ...
 }: {
-  flake.nixosModules.zen-browser = moduleWithSystem ({self', ...}: {
+  flake.nixosModules.zen-browser = moduleWithSystem ({
+    self',
+    pkgs,
+    ...
+  }: {
     environment.systemPackages = [
       self'.packages.zen-browser
+
+      (pkgs.makeDesktopItem {
+        name = "zen-beta-private";
+        desktopName = "Zen Beta (Private Window)";
+        exec = "${self'.packages.zen-browser}/bin/zen-beta --private-window %U";
+        icon = "zen";
+        terminal = false;
+        categories = ["Network" "WebBrowser"];
+        comment = "Open Zen Beta in a private window";
+      })
     ];
   });
 
