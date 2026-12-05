@@ -1,6 +1,7 @@
 {
   inputs,
   moduleWithSystem,
+  lib,
   ...
 }: let
   nvfConfig = {
@@ -12,7 +13,9 @@
       scrolloff = 6;
       wrap = false;
     };
+
     undoFile.enable = true;
+
     clipboard = {
       enable = true;
       registers = "unnamedplus";
@@ -24,15 +27,14 @@
     utility = {
       auto-indent-nvim.enable = true;
       mkdir.enable = true;
-      smart-splits.enable = true;
+      smart-splits.enable = true; # tmux integration
       smart-paste-nvim.enable = true;
-      surround.enable = true;
       yazi-nvim.enable = true;
     };
 
     visuals = {
       blink-indent.enable = true;
-      fidget-nvim.enable = true;
+      fidget-nvim.enable = true; # notifications
     };
 
     telescope.enable = true;
@@ -78,11 +80,31 @@
     theme = {
       enable = true;
       name = "mellow";
-      #style = "dragon";
       transparent = true;
     };
 
-    statusline.lualine.enable = true;
+    statusline.lualine = {
+      enable = true;
+      setupOpts = {
+        options = {
+          component_separators = "|";
+          section_separators = {
+            left = "";
+            right = "";
+          };
+        };
+        sections = {
+          lualine_a = ["mode"];
+          lualine_b = ["branch" "diff"];
+          lualine_c = [
+            (lib.generators.mkLuaInline "{ 'filename', path = 4 }")
+          ];
+          lualine_x = ["diagnostics" "filetype"];
+          lualine_y = ["lsp_status"];
+          lualine_z = [];
+        };
+      };
+    };
   };
 in {
   flake.nixosModules.neovim = moduleWithSystem ({self', ...}: {
