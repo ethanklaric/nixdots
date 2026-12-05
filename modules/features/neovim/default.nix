@@ -9,6 +9,7 @@
       relativenumber = true;
       tabstop = 2;
       shiftwidth = 2;
+      scrolloff = 6;
       wrap = false;
     };
     undoFile.enable = true;
@@ -23,6 +24,7 @@
     utility = {
       auto-indent-nvim.enable = true;
       mkdir.enable = true;
+      smart-splits.enable = true;
       smart-paste-nvim.enable = true;
       surround.enable = true;
       yazi-nvim.enable = true;
@@ -34,6 +36,7 @@
     };
 
     telescope.enable = true;
+    git.enable = true;
 
     autocomplete.blink-cmp.enable = true;
 
