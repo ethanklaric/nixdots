@@ -28,8 +28,13 @@
   in {
     imports = modules;
 
+    services.gnome.gnome-keyring.enable = true;
+    #security.pam.services.gdm.enableGnomeKeyring = true;
+
     environment.systemPackages = with pkgs;
-      []
+      [
+        proton-pass
+      ]
       ++ (
         with unstablePkgs; [
           cliamp
@@ -37,7 +42,7 @@
       )
       ++ (
         with unfreePkgs; [
-          (discord-canary.override {withVencord = true;})
+          vesktop
         ]
       );
   });
