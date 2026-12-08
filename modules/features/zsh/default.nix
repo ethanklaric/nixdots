@@ -50,9 +50,10 @@
       inherit pkgs;
 
       zshAliases = {
-        l = "eza";
-        ls = "eza";
-        ll = "eza -l";
+        l = "eza --git-ignore";
+        ls = "eza --git-ignore";
+        ll = "eza -l --git-ignore";
+        la = "eza -la --git-ignore";
         cd = "z";
 
         v = "nvim";
