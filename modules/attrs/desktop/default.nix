@@ -23,17 +23,19 @@
       ghostty
       zen-browser
 
+      zathura
+
       localsend
     ];
   in {
     imports = modules;
 
     services.gnome.gnome-keyring.enable = true;
-    #security.pam.services.gdm.enableGnomeKeyring = true;
 
     environment.systemPackages = with pkgs;
       [
         proton-pass
+        foliate
       ]
       ++ (
         with unstablePkgs; [
@@ -42,6 +44,7 @@
       )
       ++ (
         with unfreePkgs; [
+          spotify
           vesktop
         ]
       );
