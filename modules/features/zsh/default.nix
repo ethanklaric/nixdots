@@ -30,13 +30,24 @@
     };
     users.defaultUserShell = pkgs.zsh;
 
+    programs.atuin = {
+      enable = true;
+      enableZshIntegration = true;
+      flags = ["--disable-up-arrow"];
+    };
+
     environment.systemPackages = with pkgs; [
-      eza
-      bat
-      zoxide
-      ripgrep
-      fd
+      # replacements
+      eza # ls
+      bat # cat
+      zoxide # cd
+      ripgrep # grep
+      fd # find
+
       fzf
+
+      jq
+      dust
     ];
   });
 
@@ -76,6 +87,13 @@
         if command -v ${lib.getExe pkgs.nix-your-shell} > /dev/null; then
           ${lib.getExe pkgs.nix-your-shell} -- zsh | source /dev/stdin
         fi
+
+        # fzf-tab
+        autoload -Uz compinit
+        compinit
+        source ${pkgs.zsh-fzf-tab}/share/fzf-tab/fzf-tab.zsh
+        zstyle ':completion:*' menu no
+        zstyle ':fzf-tab:*' switch-group '<' '>'
 
         if [[ -n $GHOSTTY_RESOURCES_DIR ]]; then
           source "$GHOSTTY_RESOURCES_DIR/shell-integration/zsh/ghostty-integration"
