@@ -3,13 +3,34 @@
   moduleWithSystem,
   ...
 }: {
-  flake.nixosModules.yazi = moduleWithSystem ({self', ...}: {
+  flake.nixosModules.yazi = moduleWithSystem ({
+    pkgs,
+    self',
+    ...
+  }: {
     environment.systemPackages = [
       self'.packages.yazi
+
+      (pkgs.makeDesktopItem {
+        name = "yazi-ghostty";
+        desktopName = "Yazi Ghostty";
+        exec = "${self'.packages.yazi-ghostty}/bin/yazi-ghostty %F";
+        terminal = false;
+        categories = ["System" "FileManager"];
+        mimeTypes = ["inode/directory"];
+      })
     ];
+
+    xdg.mime.defaultApplications = {
+      "inode/directory" = "yazi-ghostty.desktop";
+    };
   });
 
-  perSystem = {pkgs, ...}: {
+  perSystem = {
+    pkgs,
+    self',
+    ...
+  }: {
     packages.yazi = inputs.wrappers.wrappers.yazi.wrap {
       inherit pkgs;
 
@@ -54,6 +75,19 @@
           ];
         };
       };
+    };
+
+    packages.yazi-ghostty = pkgs.writeShellApplication {
+      name = "yazi-ghostty";
+
+      runtimeInputs = [
+        self'.packages.ghostty
+        self'.packages.yazi
+      ];
+
+      text = ''
+        exec ghostty --class=yazi --title="YaziFM" -e yazi "$@"
+      '';
     };
   };
 }
