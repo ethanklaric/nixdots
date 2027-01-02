@@ -22,6 +22,7 @@
 
       ghostty
       zen-browser
+      discord
 
       zathura
 
@@ -45,7 +46,6 @@
       ++ (
         with unfreePkgs; [
           spotify
-          vesktop
         ]
       );
   });
