@@ -11,6 +11,7 @@
   }: let
     modules = with self.nixosModules; [
       yazi
+      fzf
     ];
   in {
     imports = modules;
@@ -34,6 +35,15 @@
       enable = true;
       enableZshIntegration = true;
       flags = ["--disable-up-arrow"];
+      settings = {
+        style = "auto";
+        invert = true;
+        history_filter = [
+          "^builtin"
+        ];
+        enter_accept = true;
+        keymap_mode = "vim-insert";
+      };
     };
 
     environment.systemPackages = with pkgs; [
@@ -43,8 +53,6 @@
       zoxide # cd
       ripgrep # grep
       fd # find
-
-      fzf
 
       jq
       dust
@@ -83,17 +91,11 @@
         eval "$(${lib.getExe self'.packages.ohMyPosh} init zsh)"
         eval "$(${lib.getExe pkgs.devenv} hook zsh)"
         eval "$(${lib.getExe pkgs.zoxide} init zsh)"
+        source <(${self'.packages.fzf}/bin/fzf --zsh)
 
         if command -v ${lib.getExe pkgs.nix-your-shell} > /dev/null; then
           ${lib.getExe pkgs.nix-your-shell} -- zsh | source /dev/stdin
         fi
-
-        # fzf-tab
-        autoload -Uz compinit
-        compinit
-        source ${pkgs.zsh-fzf-tab}/share/fzf-tab/fzf-tab.zsh
-        zstyle ':completion:*' menu no
-        zstyle ':fzf-tab:*' switch-group '<' '>'
 
         if [[ -n $GHOSTTY_RESOURCES_DIR ]]; then
           source "$GHOSTTY_RESOURCES_DIR/shell-integration/zsh/ghostty-integration"
@@ -107,6 +109,8 @@
           sudo env SOPS_AGE_KEY="$age_key" \
           ${lib.getExe pkgs.sops} "$@"
         }
+
+        bindkey '^R' atuin-search
       '';
     };
 
